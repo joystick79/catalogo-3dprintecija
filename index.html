@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3DPrint Écija · Catálogo de impresión 3D</title>
+<meta name="description" content="Catálogo de productos de impresión 3D en Écija: colgadores de llaves, soportes, figuras y piezas personalizadas. Envíos a toda España.">
+<style>
+:root{--bg:#101014;--panel:#1a1a21;--panel2:#22222c;--text:#f4f1ea;--muted:#b9b4aa;--accent:#ff7a1a;--accent2:#ffb25e;--line:#30303d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}header{padding:44px 20px 26px;text-align:center;background:radial-gradient(900px 340px at 50% -80px,#4a2408 0%,transparent 60%)}
+.logo{font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent2);font-weight:700}
+h1{margin:10px 0 8px;font-size:clamp(30px,6vw,52px);line-height:1.05}
+.sub{color:var(--muted);max-width:640px;margin:0 auto;font-size:17px;line-height:1.5}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-size:14px;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:5;background:rgba(16,16,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1 1 240px;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:16px;outline:none}
+input[type=search]:focus{border-color:var(--accent)}
+select{padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:15px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;transition:.18s}
+.chip:hover{transform:translateY(-1px);border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#1a0e02;font-weight:700}
+.count{color:var(--muted);font-size:14px;margin:18px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding-bottom:44px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:.18s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--panel2);display:block}
+.body{padding:13px 14px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);font-weight:700}
+.title{font-size:16px;line-height:1.35;font-weight:600;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-size:20px;font-weight:800}
+.go{font-size:13px;color:var(--accent2);font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:60px 20px;font-size:17px}
+footer{border-top:1px solid var(--line);padding:30px 20px 44px;text-align:center;color:var(--muted);line-height:1.7}
+footer a{color:var(--accent2);text-decoration:none;font-weight:700}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}.title{font-size:14px}.price{font-size:17px}header{padding-top:32px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">3DPrint Écija</div>
+  <h1>Catálogo de impresión 3D</h1>
+  <p class="sub">Colgadores de llaves, soportes, figuras y piezas personalizadas, fabricados sobre pedido en Écija.</p>
+  <div class="badges"><span class="badge">📦 Envíos a toda España</span><span class="badge">🎨 Colores personalizables</span><span class="badge">🖨️ Fabricado sobre pedido</span></div>
+</header>
+<div class="toolbar"><div class="wrap">
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar: Golf, Porsche, mando, Navidad…" aria-label="Buscar en el catálogo">
+    <select id="sort" aria-label="Ordenar">
+      <option value="new">Más recientes</option>
+      <option value="low">Precio: de menor a mayor</option>
+      <option value="high">Precio: de mayor a menor</option>
+      <option value="az">Nombre A-Z</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+</div></div>
+<main class="wrap">
+  <p class="count" id="count"></p>
+  <section class="grid" id="grid"></section>
+  <p class="empty" id="empty" hidden>No hay productos que coincidan. Prueba con otra búsqueda.</p>
+</main>
+<footer>
+  ¿No encuentras lo que buscas? También hago impresión 3D a medida.<br>
+  <a href="https://es.wallapop.com/user/miguelm-407268" target="_blank" rel="noopener">Mi perfil de Wallapop</a> ·
+  <a href="https://www.instagram.com/3dprintecija/" target="_blank" rel="noopener">Instagram @3dprintecija</a>
+</footer>
+<script>
+const DATA = [
+{t:"Árbol de Navidad con Discos de Pesas",p:9.95,c:"Navidad",i:"img/arbol-pesas.jpg",u:"https://es.wallapop.com/item/arbol-de-navidad-con-discos-de-pesas-1336943926"},
+{t:"Colgador de llaves Ford Bronco",p:19.95,c:"Colgadores de llaves",i:"img/ford-bronco.jpg",u:"https://es.wallapop.com/item/colgador-de-llaves-ford-bronco-1336843944"},
+{t:"Colgador de llaves Bugatti Chiron",p:19.95,c:"Colgadores de llaves",i:"img/bugatti-chiron.jpg",u:"https://es.wallapop.com/item/colgador-de-llaves-bugatti-chiron-1336825623"},
+{t:"Soporte mando Xbox Slime impresión 3D",p:9.95,c:"Soportes gaming",i:"img/xbox-slime.jpg",u:"https://es.wallapop.com/item/soporte-mando-xbox-slime-impresion-3d-1336279097"},
+{t:"Soporte para mandos Lobezno Wolverine – 42 cm",p:35,c:"Soportes gaming",i:"img/lobezno.jpg",u:"https://es.wallapop.com/item/soporte-para-mandos-lobezno-wolverine-42-cm-1324402903"}
+];
+const grid=document.getElementById('grid'),count=document.getElementById('count'),empty=document.getElementById('empty'),q=document.getElementById('q'),sort=document.getElementById('sort'),chips=document.getElementById('chips');
+let cat='Todos';
+const cats=['Todos',...new Set(DATA.map(d=>d.c))];
+chips.innerHTML=cats.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.c===cat));render()});
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const eur=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+function render(){
+  const term=norm(q.value.trim());
+  let items=DATA.filter(d=>(cat==='Todos'||d.c===cat)&&(!term||norm(d.t+' '+d.c).includes(term)));
+  if(sort.value==='low')items=[...items].sort((a,b)=>a.p-b.p);
+  if(sort.value==='high')items=[...items].sort((a,b)=>b.p-a.p);
+  if(sort.value==='az')items=[...items].sort((a,b)=>a.t.localeCompare(b.t,'es'));
+  count.textContent=items.length===DATA.length?`${DATA.length} productos en el catálogo`:`${items.length} de ${DATA.length} productos`;
+  empty.hidden=items.length>0;
+  grid.innerHTML=items.map(d=>`<a class="card" href="${d.u}" target="_blank" rel="noopener"><img loading="lazy" src="${d.i}" alt="${d.t.replace(/"/g,'&quot;')}"><div class="body"><span class="cat">${d.c}</span><span class="title">${d.t}</span><span class="row"><span class="price">${eur(d.p)}</span><span class="go">Ver en Wallapop →</span></span></div></a>`).join('');
+}
+q.addEventListener('input',render);sort.addEventListener('change',render);render();
+</script>
+</body>
+</html>
